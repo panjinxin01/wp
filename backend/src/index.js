@@ -1,6 +1,9 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import { initializeDatabase } from './db.js';
+import { up as runMigration } from './migrations/001_create_tables.js';
+import shareRoutes from './routes/shares.js';
 
 dotenv.config();
 
@@ -28,8 +31,12 @@ app.get('/api', (req, res) => {
   });
 });
 
+// Share routes
+app.use('/api', shareRoutes);
+
 // Error handling middleware
-app.use((err, req, res) => {
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({
     error: 'Internal Server Error',
@@ -37,7 +44,23 @@ app.use((err, req, res) => {
   });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+// Initialize database and start server
+async function startServer() {
+  try {
+    const pool = await initializeDatabase();
+    console.log('Initializing database...');
+
+    // Run migrations
+    await runMigration(pool);
+    console.log('Migrations completed');
+
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Failed to start server:', error);
+    process.exit(1);
+  }
+}
+
+startServer();
