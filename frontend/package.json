@@ -12,7 +12,11 @@
   },
   "dependencies": {
     "vue": "^3.3.8",
-    "element-plus": "^2.4.2"
+    "element-plus": "^2.4.2",
+    "vue-router": "^4.2.5",
+    "pinia": "^2.1.7",
+    "axios": "^1.6.2",
+    "webuploader": "^0.1.8"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.0",
