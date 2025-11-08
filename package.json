@@ -1,0 +1,30 @@
+{
+  "name": "file-storage-backend",
+  "version": "1.0.0",
+  "description": "Backend with MySQL integration for file storage service",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/backend/src/index.js",
+    "dev": "ts-node backend/src/index.ts",
+    "typeorm": "typeorm-ts-node-commonjs",
+    "migration:generate": "npm run typeorm -- migration:generate -d backend/src/config/data-source.ts",
+    "migration:run": "npm run typeorm -- migration:run -d backend/src/config/data-source.ts",
+    "migration:revert": "npm run typeorm -- migration:revert -d backend/src/config/data-source.ts",
+    "seed": "ts-node backend/src/seeds/index.ts"
+  },
+  "keywords": ["file-storage", "mysql", "typeorm"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "mysql2": "^3.6.5",
+    "typeorm": "^0.3.17",
+    "dotenv": "^16.3.1",
+    "reflect-metadata": "^0.1.13"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
